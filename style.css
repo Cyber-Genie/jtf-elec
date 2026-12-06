@@ -176,6 +176,7 @@ header {
     .hero {
         padding-top: calc(5rem + env(safe-area-inset-top, 0px));
         padding-bottom: 1rem;
+        row-gap: 1rem;
     }
 
     .hero h1 {
@@ -193,16 +194,20 @@ header {
         gap: 0.75rem;
     }
 
+    .hero-bulb {
+    padding-top: 1.75rem;
+    }
+
     .hero-bulb img {
-        height: 9.5rem;
+        height: 8rem;
     }
 
     .hero-bulb::before {
     height: 2rem;
-    top: -1.6rem;
+    top: 0rem;
     }
 
     .hero-bottom {
-        gap: 1.5rem;
+        gap: 1rem;
     }
 }
