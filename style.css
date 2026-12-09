@@ -572,7 +572,7 @@ footer {
 @media (max-width: 600px) {
 
        html {
-        scroll-snap-type: y proximity;
+        scroll-snap-type: none;
     }
 
     .hero {
