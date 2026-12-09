@@ -77,3 +77,25 @@ document.querySelectorAll(".category-card").forEach((card) => {
         requestAnimationFrame(followCard);
     });
 });
+
+const revealPoint = document.querySelector(".reveal-target");
+
+document.addEventListener("scrollend", () => {
+
+    if (window.innerWidth > 600) return;
+
+    if (document.querySelector(".category-card[open]")) return;
+
+    const target =
+        revealPoint.getBoundingClientRect().top + window.scrollY;
+
+    const position = window.scrollY;
+
+    if (position <= 10 || position >= target - 10) return;
+
+    window.scrollTo({
+        top: position < target * 0.4 ? 0 : target,
+        behavior: "smooth"
+    });
+
+});
