@@ -28,14 +28,23 @@ nav {
     top: 100%;
     left: 1.5rem;
     right: 1.5rem;
+
     list-style: none;
     margin: 0;
     padding: 1rem;
 
-    background-color: #242526e6;
-    backdrop-filter: blur(12px);
-    border: 1px solid #ffffff33;
+    background: linear-gradient(
+    160deg,
+    #414345ed 0%,
+    #252627f2 100%
+    );
+    backdrop-filter: blur(18px);
+    border: 1px solid #ffffff45;
     border-radius: 0.75rem;
+    box-shadow:
+    0 28px 60px #000000a6,
+    0 6px 14px #00000070,
+    inset 0 1px 0 #ffffff50;
 }
 
 .nav-links a {
@@ -43,6 +52,38 @@ nav {
     text-decoration: none;
     display: block;
     padding: 0.75rem;
+    text-align: center;
+}
+
+.nav-links.is-open {
+    display: block;
+    animation: menu-lift 0.3s ease-out;
+}
+
+@keyframes menu-lift {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nav-cta {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #ffffff24;
+}
+
+.nav-links .nav-cta a {
+    background-color: #ffe000;
+    color: #242526;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    padding: 0.85rem;
 }
 
 .logo img {
