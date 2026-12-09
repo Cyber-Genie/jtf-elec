@@ -117,7 +117,7 @@ header {
 }
 
 .hero {
-    height: 100dvh;
+    height: 100svh;
     background:
     radial-gradient(
     circle at 50% 79%,
@@ -249,7 +249,7 @@ header {
 }
 
 .services {
-    min-height: 100dvh;
+    min-height: 100svh;
     background-color: var(--section-bg);
     color: var(--section-text);
     padding: 1rem 1.5rem;
@@ -274,12 +274,12 @@ header {
 .reveal-stage::after {
     content: "";
     display: block;
-    height: 100dvh;
+    height: 100svh;
 }
 
 .reveal-target {
     position: absolute;
-    top: 100dvh;
+    top: 100svh;
     left: 0;
     width: 1px;
     height: 1px;
