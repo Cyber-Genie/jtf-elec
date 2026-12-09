@@ -625,4 +625,8 @@ footer {
         height: 1.25rem;
         top: 0;
     }
+
+    html:has(.category-card[open]) {
+    scroll-snap-type: none;
+}
 }
