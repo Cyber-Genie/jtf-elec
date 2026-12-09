@@ -249,13 +249,12 @@ header {
 }
 
 .services {
-    min-height: 100svh;
+    min-height: 100dvh;
     background-color: var(--section-bg);
     color: var(--section-text);
-    padding: 4rem 1.5rem;
+    padding: 1rem 1.5rem;
     position: sticky;
     top: 0;
-    height: 100dvh;
     z-index: 0;
 
     --section-bg: #fafaf8;
@@ -264,9 +263,18 @@ header {
     --section-accent: #8e7600;
 }
 
+.services h2 {
+    margin-top: 0.75rem;
+}
+
 .reveal-stage {
     position: relative;
-    height: 200dvh;
+}
+
+.reveal-stage::after {
+    content: "";
+    display: block;
+    height: 100dvh;
 }
 
 .reveal-target {
@@ -287,7 +295,7 @@ header {
 .service-categories {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 3rem;
     margin-top: 2rem;
 }
 
@@ -303,7 +311,7 @@ header {
     border: 1px solid #e5e5e0;
     box-shadow: 0 8px 24px #2425260d;
     border-radius: 1rem;
-    padding: 1.5rem;
+    padding: 1.75rem 1.5rem;
 }
 
 .category-card h3 {
@@ -319,10 +327,189 @@ header {
     margin: 0;
 }
 
-.content-test {
-    min-height: 100svh;
-    background-color: #fafaf8;
-    padding: 4rem 1.5rem;
+.category-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e5e5e0;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    color: #8e7600;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.category-summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.category-summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-name {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #242526;
+    margin-bottom: 0.75rem;
+}
+
+.category-description {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #666666;
+}
+
+.category-preview {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    color: #666666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.expand-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.category-card[open] .expand-arrow {
+    transform: rotate(180deg);
+}
+
+.label-open {
+    display: none;
+}
+
+.category-card[open] .label-closed {
+    display: none;
+}
+
+.category-card[open] .label-open {
+    display: inline;
+}
+
+.category-card::details-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        content-visibility 0.4s allow-discrete;
+}
+
+.category-card[open]::details-content {
+    max-height: 28rem;
+    opacity: 1;
+}
+
+.category-page-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #242526;
+    color: #ffe000;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+footer {
+    background-color: #242526;
+    color: #ffffff;
+    padding: 3rem 1.5rem;
+}
+
+.footer-note {
+    color: #aaaaaa;
+    font-size: 0.875rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.footer-links h3 {
+    width: 100%;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+}
+
+.footer-links a {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-decoration-color: #8e7600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4rem;
+}
+
+.footer-contact-heading {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 2rem 0 0;
+}
+
+.footer-options {
+    display: flex;
+    flex-direction: column;
+    margin: 0.75rem 0 2rem;
+}
+
+.footer-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #454545;
+}
+
+.footer-option strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.footer-option span {
+    color: #aaaaaa;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.footer-logo {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 2.5rem auto 0;
+}
+
+.footer-bottom {
+    border-top: 1px solid #454545;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #999999;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
 }
 
 @media (max-height: 800px) {

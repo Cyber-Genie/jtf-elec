@@ -48,3 +48,32 @@ document.addEventListener("keydown", function(event) {
     }
 
 });
+
+document.querySelectorAll(".category-card").forEach((card) => {
+    card.addEventListener("toggle", () => {
+        if (!card.open) return;
+
+        const endTime = performance.now() + 450;
+
+        function followCard() {
+            if (!card.open) return;
+
+            const distance =
+                card.getBoundingClientRect().bottom -
+                window.innerHeight + 12;
+
+            if (distance > 0) {
+                window.scrollBy({
+                    top: distance,
+                    behavior: "instant"
+                });
+            }
+
+            if (performance.now() < endTime) {
+                requestAnimationFrame(followCard);
+            }
+        }
+
+        requestAnimationFrame(followCard);
+    });
+});
